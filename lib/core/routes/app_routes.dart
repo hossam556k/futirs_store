@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:furiuts_hub/home_view_test.dart';
+import '../../features/splash/presentation/views/splash_view.dart';
+
+class AppRoutes {
+  static const String splash = '/';
+  static const String home = '/home';
+
+  static Route<dynamic> generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case splash:
+        return _buildRoute(const SplashView(), settings);
+
+      case home:
+        return _buildRoute(const HomeViewTest(), settings);
+
+      default:
+        return _buildRoute(
+          Scaffold(
+            body: Center(
+              child: Text('No route defined for ${settings.name}'),
+            ),
+          ),
+          settings,
+        );
+    }
+  }
+
+  static Route<dynamic> _buildRoute(Widget page, RouteSettings settings) {
+    return PageRouteBuilder(
+      settings: settings,
+      pageBuilder: (context, animation, secondaryAnimation) => page,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        // Slide + Fade combination animation
+        const begin = Offset(1.0, 0.0); // Slide from right
+        const end = Offset.zero;
+        const curve = Curves.easeInOutCubic;
+
+        var tween =
+            Tween(begin: begin, end: end).chain(CurveTween(curve: curve));
+        var offsetAnimation = animation.drive(tween);
+
+        // Fade animation
+        var fadeAnimation = Tween<double>(begin: 0.0, end: 1.0)
+            .chain(CurveTween(curve: curve))
+            .animate(animation);
+
+        return FadeTransition(
+          opacity: fadeAnimation,
+          child: SlideTransition(
+            position: offsetAnimation,
+            child: child,
+          ),
+        );
+      },
+      transitionDuration: const Duration(milliseconds: 400),
+    );
+  }
+}
