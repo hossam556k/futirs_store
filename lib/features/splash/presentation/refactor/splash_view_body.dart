@@ -54,7 +54,7 @@ class _SplashViewBodyState extends State<SplashViewBody> with TickerProviderStat
   }
 
   void _navigateToHome() {
-    AppNavigator.replaceWith(AppRoutes.home);
+    AppNavigator.replaceWith(AppRoutes.onBoadring);
   }
 
   @override
@@ -74,7 +74,7 @@ class _SplashViewBodyState extends State<SplashViewBody> with TickerProviderStat
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [SvgPicture.asset(Assets.images.plants)],
             ),
             SvgPicture.asset(Assets.images.logo),

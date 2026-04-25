@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:furiuts_hub/features/on_boarding/presentation/views/on_boadring_view.dart';
 import 'package:furiuts_hub/home_view_test.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
 
 class AppRoutes {
   static const String splash = '/';
   static const String home = '/home';
+  static const String onBoadring='/onBoadring';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -13,6 +15,9 @@ class AppRoutes {
 
       case home:
         return _buildRoute(const HomeViewTest(), settings);
+      case onBoadring:
+        return _buildRoute(const OnBoadringView(), settings);
+        
 
       default:
         return _buildRoute(
@@ -29,7 +34,7 @@ class AppRoutes {
   static Route<dynamic> _buildRoute(Widget page, RouteSettings settings) {
     return PageRouteBuilder(
       settings: settings,
-      pageBuilder: (context, animation, secondaryAnimation) => page,
+    pageBuilder: (context, animation, secondaryAnimation) => page,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         // Slide + Fade combination animation
         const begin = Offset(1.0, 0.0); // Slide from right
