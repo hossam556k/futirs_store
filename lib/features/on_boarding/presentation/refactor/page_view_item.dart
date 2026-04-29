@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:furiuts_hub/core/constant_functions/navigator_constant.dart';
 import 'package:furiuts_hub/core/constant_functions/padding.dart';
+import 'package:furiuts_hub/core/routes/app_routes.dart';
+import 'package:furiuts_hub/core/services/shared_perhmance.dart';
+import 'package:furiuts_hub/core/styles/text/app_text.dart';
 
 class PageViewItem extends StatelessWidget {
-  const PageViewItem({super.key, required this.backgroundImage, required this.mainImage, required this.subTitle, required this.textWidget});
+  const PageViewItem({super.key, required this.backgroundImage, required this.mainImage, required this.subTitle, required this.textWidget, required this.isVisbale});
   final String backgroundImage;
   final String mainImage;
   final String subTitle;
   final Widget textWidget;
+  final bool isVisbale;
 
 
   @override
@@ -41,11 +46,20 @@ Positioned(
   ),
 ),
                 
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: horizantialPadding),
-              child: Text("تخط",style: TextStyle(
-                color: Colors.black
-              ),),
+            Visibility(
+              visible: isVisbale,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: horizantialPadding),
+                child: GestureDetector(
+                  onTap: () {
+                    CacheHelper.setData(kIsOnBoadringViewSeen, true);
+                    AppNavigator.replaceWith(AppRoutes.login);
+                  },
+                  child: Text("تخط",style: TextStyle(
+                    color: Colors.black
+                  ),),
+                ),
+              ),
             )
           
           
@@ -57,11 +71,11 @@ Positioned(
         textWidget,
         SizedBox(height:24,),
         Padding(
-          padding:EdgeInsetsGeometry.symmetric(
+          padding:EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 16,
           ) ,
-          child: Text(subTitle,
+          child: Text(subTitle,style: AppText.subtitle,
           textAlign: TextAlign.center,),
         ),
       ],

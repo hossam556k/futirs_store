@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:furiuts_hub/features/login/presentation/views/login_view.dart';
 import 'package:furiuts_hub/features/on_boarding/presentation/views/on_boadring_view.dart';
 import 'package:furiuts_hub/home_view_test.dart';
 import '../../features/splash/presentation/views/splash_view.dart';
@@ -7,6 +8,7 @@ class AppRoutes {
   static const String splash = '/';
   static const String home = '/home';
   static const String onBoadring='/onBoadring';
+  static const String login='/login';
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
@@ -17,6 +19,8 @@ class AppRoutes {
         return _buildRoute(const HomeViewTest(), settings);
       case onBoadring:
         return _buildRoute(const OnBoadringView(), settings);
+         case login:
+        return _buildRoute(const LoginView(), settings);
         
 
       default:
