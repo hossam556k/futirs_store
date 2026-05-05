@@ -17,6 +17,12 @@ class AppText {
     fontWeight: FontWeight.w600,
     height: 1.7,
   );
+   static const TextStyle titlehint = TextStyle(
+    fontFamily: 'Cairo',
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+    height: 1.7,
+  );
 
   // 🔥 Title متوسط
   static const TextStyle title = TextStyle(

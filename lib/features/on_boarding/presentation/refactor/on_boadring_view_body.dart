@@ -5,7 +5,7 @@ import 'package:furiuts_hub/core/routes/app_routes.dart';
 import 'package:furiuts_hub/core/services/shared_perhmance.dart';
 import 'package:furiuts_hub/core/styles/colors/app_colors.dart';
 import 'package:furiuts_hub/features/on_boarding/presentation/refactor/on_boadring_page_view.dart';
-import 'package:furiuts_hub/features/on_boarding/presentation/widgets/custom_button.dart';
+import 'package:furiuts_hub/core/constant_functions/custom_button.dart';
 import 'package:furiuts_hub/features/on_boarding/presentation/widgets/dots_indicator.dart';
 
 class OnBoadringViewBody extends StatefulWidget {
