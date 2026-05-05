@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:furiuts_hub/core/constant_functions/navigator_constant.dart';
+import 'package:furiuts_hub/core/constant_functions/padding.dart';
 import 'package:furiuts_hub/core/gen/assets.gen.dart';
 import 'package:furiuts_hub/core/animations/animations.dart';
 import 'package:furiuts_hub/core/routes/app_routes.dart';
+import 'package:furiuts_hub/core/services/shared_perhmance.dart';
 
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({super.key});
@@ -54,7 +56,13 @@ class _SplashViewBodyState extends State<SplashViewBody> with TickerProviderStat
   }
 
   void _navigateToHome() {
-    AppNavigator.replaceWith(AppRoutes.home);
+    bool isOnBoadringView = CacheHelper.getData(kIsOnBoadringViewSeen) ?? false;
+    if(isOnBoadringView){
+    AppNavigator.replaceWith(AppRoutes.login);
+
+    }else {
+      AppNavigator.replaceWith(AppRoutes.onBoadring);
+    }
   }
 
   @override
@@ -74,7 +82,7 @@ class _SplashViewBodyState extends State<SplashViewBody> with TickerProviderStat
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [SvgPicture.asset(Assets.images.plants)],
             ),
             SvgPicture.asset(Assets.images.logo),

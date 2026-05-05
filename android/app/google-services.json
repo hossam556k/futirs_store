@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "321302675742",
+    "project_id": "furits-cf3df",
+    "storage_bucket": "furits-cf3df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:321302675742:android:56445f5798d24870f5490f",
+        "android_client_info": {
+          "package_name": "com.example.furiuts_hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0T0U83-tpjcIItWadiT8NgnNAvzP46Hg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
